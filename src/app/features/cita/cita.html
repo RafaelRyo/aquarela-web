@@ -1,0 +1,41 @@
+<h3>Servicio seleccionado</h3>
+<p><strong>{{ servicio()!.nombre }}</strong></p>
+
+<hr />
+
+<h3>Selecciona la fecha</h3>
+<input type="date" (change)="seleccionarFecha($event)" />
+
+@if (fecha()) {
+
+  <hr />
+
+  <h3>Selecciona la hora</h3>
+
+  <div class="horas">
+    @for (h of horasDisponibles(); track h) {
+      <button
+        type="button"
+        (click)="seleccionarHora(h)"
+        [class.activa]="hora() === h"
+        [disabled]="hora() === h"
+      >
+        {{ h }}
+      </button>
+    }
+  </div>
+
+  @if (hora()) {
+    <hr />
+
+    <!-- 🔽 AQUÍ VA EL RESUMEN -->
+    <p>
+      <strong>Resumen de la cita</strong><br />
+      Servicio: {{ servicio()!.nombre }}<br />
+      Fecha: {{ fecha() }}<br />
+      Hora: {{ hora() }}
+    </p>
+
+    <button (click)="continuar()">Confirmar cita</button>
+  }
+}

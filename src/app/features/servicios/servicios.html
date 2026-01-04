@@ -1,0 +1,17 @@
+<h2 class="titulo">Servicios disponibles</h2>
+
+<ul class="servicios">
+  @for (s of servicios; track s.id) {
+    <li class="servicio-card">
+      <div class="info">
+        <strong>{{ s.nombre }}</strong>
+        <span>{{ s.precio | currency:'COP $' }}</span>
+        <span>{{ s.duracion }} min</span>
+      </div>
+
+      <button (click)="seleccionar(s)">
+        Agendar
+      </button>
+    </li>
+  }
+</ul>
